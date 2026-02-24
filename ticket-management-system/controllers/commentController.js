@@ -53,7 +53,7 @@ exports.addComment = async (req, res, next) => {
 
 exports.getComments = async (req, res, next) => {
     try{
-    const { ticketId } = req.params.ticketId;
+    const ticketId = req.params.ticketId;
     const [rows] = await pool.query(
         `SELECT 
           c.id AS comment_id,
@@ -164,7 +164,6 @@ exports.deleteComment = async (req, res) => {
   try {
     const commentId = req.params.id;
 
-    // Get comment from DB
     const [rows] = await pool.query(
       `SELECT id, user_id FROM ticket_comments WHERE id = ?`,
       [commentId]
@@ -188,4 +187,5 @@ exports.deleteComment = async (req, res) => {
     console.error(error);
     return res.status(500).json({ message: "Server error" });
   }
+
 };
